@@ -5,6 +5,9 @@ html, body, #__next { min-height: 100%; }
 a { color: inherit; }
 
 .home-preview { box-shadow: 0 24px 60px rgba(33, 41, 79, .16); }
-.home-preview .preview-day { min-height: 68px; border: 1px solid #eaecf0; padding: 8px; border-radius: 8px; background: #fff; }
-.home-preview .preview-event { margin-top: 5px; padding: 3px 5px; border-radius: 4px; background: #eef2ff; color: #4338ca; font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.home-preview .preview-event.teal { background: #ecfdf3; color: #067647; }
+.home-preview .preview-day { min-height: 68px; border: 1px solid var(--preview-border); padding: 8px; border-radius: 8px; background: var(--preview-surface); }
+.home-preview .preview-event { margin-top: 5px; padding: 3px 5px; border-radius: 4px; background: var(--preview-accent-soft); color: var(--preview-accent-text); font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-preview .preview-event.teal { background: var(--preview-success-soft); color: var(--preview-success-text); }
+
+:root { --preview-border: #eaecf0; --preview-surface: #fff; --preview-accent-soft: #eef2ff; --preview-accent-text: #4338ca; --preview-success-soft: #ecfdf3; --preview-success-text: #067647; --editor-border: #d0d5dd; }
+[data-color-mode='dark'] { --preview-border: #303139; --preview-surface: #202127; --preview-accent-soft: #292a58; --preview-accent-text: #c6c7ff; --preview-success-soft: #173525; --preview-success-text: #86efac; --editor-border: #303139; }

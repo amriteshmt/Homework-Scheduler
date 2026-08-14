@@ -11,7 +11,7 @@ import {
 	Icon,
 	Avatar,
 } from '@mui/material';
-import { red, green } from '@mui/material/colors';
+import { useTheme } from '@mui/material/styles';
 import { format } from 'date-fns';
 
 const calculateDaysLeft = (dueDate, status) => {
@@ -35,6 +35,7 @@ const calculateDaysLeft = (dueDate, status) => {
 
 const AssignmentEntry = props => {
 	const router = useRouter();
+	const theme = useTheme();
 	const { assignment } = props;
 	const { user, isAuthenticated: auth } = useContext(authContext);
 
@@ -75,7 +76,7 @@ const AssignmentEntry = props => {
 					>
 						<Avatar
 							sx={{
-								bgcolor: status ? green[400] : red[300],
+								bgcolor: status ? theme.palette.success.main : theme.palette.error.main,
 								width: '30px',
 								height: '30px',
 							}}

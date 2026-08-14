@@ -15,7 +15,7 @@ const CourseCard = ({ course, onClick }) => {
 				height: '100%',
 				cursor: 'pointer',
 				transition: 'transform .18s ease, box-shadow .18s ease, border-color .18s ease',
-				'&:hover': { transform: 'translateY(-3px)', boxShadow: '0 12px 24px rgba(16,24,40,.09)', borderColor: 'primary.light' },
+				'&:hover': { transform: 'translateY(-2px)', bgcolor: 'action.hover', boxShadow: '0 8px 18px rgba(0,0,0,.12)', borderColor: 'primary.main' },
 			}}
 			onClick={handleClick}
 		>

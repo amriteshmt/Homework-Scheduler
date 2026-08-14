@@ -197,7 +197,7 @@ const Home = () => {
 						))}
 					</Grid>
 					<Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 2 }}>
-						<Box sx={{ flex: 1, p: 1.5, bgcolor: '#f8f9ff', borderRadius: 2 }}>
+						<Box sx={{ flex: 1, p: 1.5, bgcolor: 'action.hover', border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
 							<Typography variant="caption" color="text.secondary">UPCOMING</Typography>
 							<Typography fontWeight={700} sx={{ mt: 0.5 }}>
 								{overview.nextAssignment ? overview.nextAssignment.title : 'No assignments yet'}
@@ -208,7 +208,7 @@ const Home = () => {
 									: 'Create or join a course to get started'}
 							</Typography>
 						</Box>
-						<Box sx={{ flex: 1, p: 1.5, bgcolor: '#f7fbfa', borderRadius: 2 }}>
+						<Box sx={{ flex: 1, p: 1.5, bgcolor: 'action.hover', border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
 							<Typography variant="caption" color="text.secondary">WORKLOAD</Typography>
 							<Typography fontWeight={700} sx={{ mt: 0.5 }}>
 								{overview.thisWeekCount || 0} assignments this week
@@ -223,7 +223,7 @@ const Home = () => {
 					{isLoadingOverview && <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: 'block' }}>Loading your assignment overview…</Typography>}
 				</Paper>
 			</Container>
-			<Box sx={{ bgcolor: '#fff', borderTop: '1px solid', borderColor: 'divider', py: { xs: 7, md: 10 } }}><Container maxWidth="lg"><Box sx={{ maxWidth: 550, mb: 5 }}><Typography variant="h2">Make academic planning feel manageable.</Typography><Typography color="text.secondary" sx={{ mt: 1.5 }}>The essentials, presented clearly for teachers and students.</Typography></Box><Grid container spacing={4}>{[["event_available","Workload-aware deadlines","See commitments and assignments together before setting a due date."],["checklist","Clear assignment tracking","Keep every assignment, submission, and deadline organized in one place."],["groups","Course spaces that stay focused","Create, join, and manage course work without clutter."]].map(([icon, title, text]) => <Grid item xs={12} md={4} key={title}><Icon color="primary" sx={{ p: 1, boxSizing: 'content-box', bgcolor: 'primary.light', borderRadius: 2 }}>{icon}</Icon><Typography variant="h5" sx={{ mt: 2 }}>{title}</Typography><Typography color="text.secondary" sx={{ mt: 1, lineHeight: 1.65 }}>{text}</Typography></Grid>)}</Grid></Container></Box>
+			<Box sx={{ bgcolor: 'background.paper', borderTop: '1px solid', borderColor: 'divider', py: { xs: 7, md: 10 } }}><Container maxWidth="lg"><Box sx={{ maxWidth: 550, mb: 5 }}><Typography variant="h2">Make academic planning feel manageable.</Typography><Typography color="text.secondary" sx={{ mt: 1.5 }}>The essentials, presented clearly for teachers and students.</Typography></Box><Grid container spacing={4}>{[["event_available","Workload-aware deadlines","See commitments and assignments together before setting a due date."],["checklist","Clear assignment tracking","Keep every assignment, submission, and deadline organized in one place."],["groups","Course spaces that stay focused","Create, join, and manage course work without clutter."]].map(([icon, title, text]) => <Grid item xs={12} md={4} key={title}><Icon color="primary" sx={{ p: 1, boxSizing: 'content-box', bgcolor: 'primary.light', borderRadius: 2 }}>{icon}</Icon><Typography variant="h5" sx={{ mt: 2 }}>{title}</Typography><Typography color="text.secondary" sx={{ mt: 1, lineHeight: 1.65 }}>{text}</Typography></Grid>)}</Grid></Container></Box>
 		</Box>
 	);
 };

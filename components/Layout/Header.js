@@ -1,4 +1,5 @@
 import { useState, useContext, useEffect } from 'react';
+import { useTheme } from '@mui/material/styles';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 
@@ -27,8 +28,9 @@ const pages = [
 ];
 const settings = [webRoutes.profile];
 
-const ResponsiveAppBar = () => {
+const ResponsiveAppBar = ({ mode, toggleMode }) => {
 	const router = useRouter();
+	const theme = useTheme();
 	const { isAuthenticated, logout, user } = useContext(authContext);
 	const [anchorElNav, setAnchorElNav] = useState(null);
 	const [anchorElUser, setAnchorElUser] = useState(null);
@@ -56,7 +58,7 @@ const ResponsiveAppBar = () => {
 	};
 
 	return (
-		<AppBar position="sticky" elevation={0} color="transparent" sx={{ bgcolor: 'rgba(255,255,255,.9)', backdropFilter: 'blur(12px)', borderBottom: '1px solid', borderColor: 'divider' }}>
+		<AppBar position="sticky" elevation={0} color="transparent" sx={{ bgcolor: theme.palette.mode === 'dark' ? 'rgba(6,10,20,.7)' : 'rgba(255,255,255,.9)', backdropFilter: 'blur(12px)', borderBottom: '1px solid', borderColor: 'divider' }}>
 			<Container maxWidth="lg">
 				<Toolbar disableGutters sx={{ minHeight: '68px !important' }}>
 					<Link href="/" passHref>
@@ -156,14 +158,20 @@ const ResponsiveAppBar = () => {
 							);
 						})}
 					</Box>
-					{!isAuthenticated && <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1 }}><Link href="/login" passHref><Button component="a" color="inherit">Log in</Button></Link><Link href="/signup" passHref><Button component="a" variant="contained">Get started</Button></Link></Box>}
-					{isAuthenticated && (
-						<Box sx={{ flexGrow: 0 }}>
-							<Tooltip title="Open settings">
-								<IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-									<Avatar alt={user?.firstName} src="#" />
-								</IconButton>
-							</Tooltip>
+					{/* Theme toggle - always visible */}
+					<Box sx={{ display: 'flex', alignItems: 'center', mr: 1 }}>
+						<IconButton onClick={toggleMode} sx={{ mr: 1 }} title={mode === 'dark' ? 'Switch to light' : 'Switch to dark'}>
+							<Icon>{mode === 'dark' ? 'light_mode' : 'dark_mode'}</Icon>
+						</IconButton>
+					</Box>
+				{!isAuthenticated && <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1 }}><Link href="/login" passHref><Button component="a" color="inherit">Log in</Button></Link><Link href="/signup" passHref><Button component="a" variant="contained">Get started</Button></Link></Box>}
+				{isAuthenticated && (
+					<Box sx={{ flexGrow: 0 }}>
+						<Tooltip title="Open settings">
+							<IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+								<Avatar alt={user?.firstName} src="#" />
+							</IconButton>
+						</Tooltip>
 							<Menu
 								sx={{ mt: '45px' }}
 								id="menu-appbar"

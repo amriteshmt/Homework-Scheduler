@@ -54,7 +54,7 @@ const Submissions = props => {
 				item
 				xs={12}
 				md={3}
-				sx={{ overflow: 'auto', bgcolor: 'white', maxHeight: '100%' }}
+				sx={{ overflow: 'auto', bgcolor: 'background.paper', maxHeight: '100%' }}
 			>
 				{mobile && (
 					<IconButton onClick={() => setOpen(!open)}>

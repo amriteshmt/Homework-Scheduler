@@ -5,7 +5,8 @@ import { Fragment } from 'react';
 import { Typography } from '@mui/material';
 
 const wrapperStyle = {
-	border: '1px solid #ccc',
+	border: '1px solid var(--editor-border)',
+	borderRadius: '8px',
 };
 
 const editorStyle = {

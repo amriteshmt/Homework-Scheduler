@@ -1,7 +1,7 @@
 import DateAdapter from '@mui/lab/AdapterDateFns';
 
 import { TextField, Tooltip } from '@mui/material';
-import { red, grey } from '@mui/material/colors';
+import { useTheme } from '@mui/material/styles';
 import {
 	LocalizationProvider,
 	DateTimePicker,
@@ -10,9 +10,16 @@ import {
 } from '@mui/lab';
 
 const RenderDay = ({ day, DayComponentProps, highlightDays }) => {
+	const theme = useTheme();
 	const disabled = DayComponentProps.disabled;
 	const freq = highlightDays[parseInt(day.getDate()) - 1];
-	const color = freq < 1 ? grey[200] : red[Math.min(freq * 100, 900)];
+	const isDark = theme.palette.mode === 'dark';
+	const intensity = Math.min(Math.max(freq || 0, 0), 9);
+	const color = intensity < 1
+		? (isDark ? 'transparent' : 'transparent')
+		: isDark
+			? `rgba(139, 140, 255, ${0.14 + intensity * 0.055})`
+			: `rgba(79, 70, 229, ${0.08 + intensity * 0.045})`;
 
 	if (!disabled) {
 		return (
@@ -23,7 +30,7 @@ const RenderDay = ({ day, DayComponentProps, highlightDays }) => {
 			>
 				<PickersDay
 					{...DayComponentProps}
-					sx={{ bgcolor: color, '&:hover': { bgcolor: color } }}
+					sx={{ bgcolor: color, border: intensity ? '1px solid' : '1px solid transparent', borderColor: intensity ? 'primary.main' : 'transparent', '&:hover': { bgcolor: intensity ? color : 'action.hover' } }}
 				/>
 			</Tooltip>
 		);
