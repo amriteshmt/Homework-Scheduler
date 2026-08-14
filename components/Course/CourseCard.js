@@ -1,10 +1,6 @@
-import { useState } from 'react';
-
-import { Card, CardContent, Typography, Icon, Stack } from '@mui/material';
+import { Card, CardContent, Typography, Icon, Stack, Chip, Box } from '@mui/material';
 
 const CourseCard = ({ course, onClick }) => {
-	const [bgColor, setBgColor] = useState('#fafafa');
-
 	const handleClick = () => {
 		if (onClick) {
 			onClick(course);
@@ -14,38 +10,23 @@ const CourseCard = ({ course, onClick }) => {
 	return (
 		<Card
 			variant="outlined"
-			onMouseEnter={() => {
-				setBgColor('#ffeeee');
-			}}
-			onMouseLeave={() => {
-				setBgColor('#fafafa');
-			}}
 			sx={{
-				bgcolor: bgColor,
 				borderRadius: 2,
 				height: '100%',
-				maxHeight: '220px',
 				cursor: 'pointer',
-				transition: 'all 0.1s ease-in-out',
-				borderWidth: '1px',
+				transition: 'transform .18s ease, box-shadow .18s ease, border-color .18s ease',
+				'&:hover': { transform: 'translateY(-3px)', boxShadow: '0 12px 24px rgba(16,24,40,.09)', borderColor: 'primary.light' },
 			}}
 			onClick={handleClick}
 		>
-			<CardContent>
-				<Typography variant="h6">{course.name}</Typography>
-				<Stack direction="row" alignItems="center">
-					<Typography variant="h4" color="textSecondary">
-						<Icon>person</Icon>
-					</Typography>
-					<Typography variant="h6" color="textSecondary">
-						{course.creator.firstName + ' ' + course.creator.lastName}
-					</Typography>
+			<CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
+				<Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}><Typography variant="h6">{course.name}</Typography><Chip size="small" label={course.code} sx={{ bgcolor: 'primary.light', color: 'primary.dark', fontWeight: 650 }} /></Stack>
+				<Stack direction="row" alignItems="center" spacing={.75} sx={{ mt: 1.5 }}>
+					<Icon sx={{ color: 'text.secondary', fontSize: 18 }}>person_outline</Icon>
+					<Typography variant="body2" color="text.secondary">{course.creator.firstName + ' ' + course.creator.lastName}</Typography>
 				</Stack>
-				<Typography variant="body2" color="textSecondary">
-					{course.code}
-				</Typography>
 				<Typography
-					variant="body1"
+					variant="body2"
 					sx={{
 						textOverflow: 'ellipsis',
 						overflow: 'hidden',
@@ -53,9 +34,9 @@ const CourseCard = ({ course, onClick }) => {
 						display: '-webkit-box',
 						WebkitLineClamp: '3',
 						WebkitBoxOrient: 'vertical',
-					}}
+						mt: 2, color: 'text.secondary', lineHeight: 1.6 }}
 				>
-					{course.description}
+					{course.description || 'A shared course space for assignments, deadlines, and announcements.'}
 				</Typography>
 			</CardContent>
 		</Card>

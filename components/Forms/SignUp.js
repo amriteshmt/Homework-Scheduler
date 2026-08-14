@@ -13,6 +13,7 @@ import { Link as MUILink } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import Container from '@mui/material/Container';
 import TextField from '@mui/material/TextField';
+import Paper from '@mui/material/Paper';
 import LoadingSpinner from '../Utils/LoadingSpinner';
 
 const SignUp = () => {
@@ -43,19 +44,20 @@ const SignUp = () => {
 	};
 
 	return (
-		<Container component="main" maxWidth="xs">
+		<Container component="main" maxWidth="xs" sx={{ py: { xs: 5, sm: 8 }, flex: 1 }}>
 			<LoadingSpinner isLoading={isLoading} />
-			<Box
+			<Paper variant="outlined" sx={{ p: { xs: 3, sm: 4 }, borderRadius: 3 }}><Box
 				sx={{
-					marginTop: 8,
+					marginTop: 0,
 					display: 'flex',
 					flexDirection: 'column',
 					alignItems: 'center',
 				}}
 			>
-				<Typography component="h1" variant="h5">
-					Sign up
+				<Typography component="h1" variant="h4">
+					Create your account
 				</Typography>
+				<Typography color="text.secondary" variant="body2" sx={{ mt: 1 }}>Start planning clearer academic weeks today.</Typography>
 				<Box
 					component="form"
 					noValidate
@@ -170,7 +172,7 @@ const SignUp = () => {
 						</Grid>
 					</Grid>
 				</Box>
-			</Box>
+			</Box></Paper>
 		</Container>
 	);
 };

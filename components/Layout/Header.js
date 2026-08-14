@@ -17,6 +17,7 @@ import Container from '@mui/material/Container';
 import Avatar from '@mui/material/Avatar';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
+import Button from '@mui/material/Button';
 
 const pages = [
 	webRoutes.dashboard,
@@ -55,17 +56,17 @@ const ResponsiveAppBar = () => {
 	};
 
 	return (
-		<AppBar position="static">
-			<Container maxWidth="xl">
-				<Toolbar disableGutters>
+		<AppBar position="sticky" elevation={0} color="transparent" sx={{ bgcolor: 'rgba(255,255,255,.9)', backdropFilter: 'blur(12px)', borderBottom: '1px solid', borderColor: 'divider' }}>
+			<Container maxWidth="lg">
+				<Toolbar disableGutters sx={{ minHeight: '68px !important' }}>
 					<Link href="/" passHref>
 						<MUILink
-							variant="h5"
+							variant="h6"
 							underline="none"
 							color="inherit"
 							sx={{ mr: 2, display: { xs: 'none', md: 'flex' } }}
 						>
-							Homework Scheduler
+							<Icon sx={{ mr: 1, color: 'primary.main' }}>event_note</Icon>Homework Scheduler
 						</MUILink>
 					</Link>
 					<Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
@@ -121,16 +122,17 @@ const ResponsiveAppBar = () => {
 					</Box>
 					<Link href="/" passHref>
 						<MUILink
-							variant="h5"
+							variant="h6"
 							color="inherit"
 							underline="none"
 							sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}
 						>
-							Homework Scheduler
+							<Icon sx={{ mr: 1, color: 'primary.main' }}>event_note</Icon>Homework Scheduler
 						</MUILink>
 					</Link>
 					<Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
 						{pages.map(page => {
+							if (!isAuthenticated && (page.path === '/login' || page.path === '/signup')) return null;
 							if (!page.beforeAuth && !isAuthenticated) {
 								return null;
 							}
@@ -143,7 +145,7 @@ const ResponsiveAppBar = () => {
 										sx={{
 											my: 2,
 											mx: 1,
-											color: 'white',
+											color: 'text.secondary',
 											display: 'block',
 											textTransform: 'capitalize',
 										}}
@@ -154,6 +156,7 @@ const ResponsiveAppBar = () => {
 							);
 						})}
 					</Box>
+					{!isAuthenticated && <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1 }}><Link href="/login" passHref><Button component="a" color="inherit">Log in</Button></Link><Link href="/signup" passHref><Button component="a" variant="contained">Get started</Button></Link></Box>}
 					{isAuthenticated && (
 						<Box sx={{ flexGrow: 0 }}>
 							<Tooltip title="Open settings">

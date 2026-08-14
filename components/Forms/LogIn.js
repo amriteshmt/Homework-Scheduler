@@ -13,6 +13,7 @@ import { Link as MUILink } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Container from '@mui/material/Container';
+import Paper from '@mui/material/Paper';
 import LoadingSpinner from '../Utils/LoadingSpinner';
 
 const LogIn = () => {
@@ -43,19 +44,20 @@ const LogIn = () => {
 	};
 
 	return (
-		<Container component="main" maxWidth="xs">
+		<Container component="main" maxWidth="xs" sx={{ py: { xs: 5, sm: 8 }, flex: 1 }}>
 			<LoadingSpinner isLoading={isLoading} />
-			<Box
+			<Paper variant="outlined" sx={{ p: { xs: 3, sm: 4 }, borderRadius: 3 }}><Box
 				sx={{
-					marginTop: 8,
+					marginTop: 0,
 					display: 'flex',
 					flexDirection: 'column',
 					alignItems: 'center',
 				}}
 			>
-				<Typography component="h1" variant="h5">
-					Log In
+				<Typography component="h1" variant="h4">
+					Welcome back
 				</Typography>
+				<Typography color="text.secondary" variant="body2" sx={{ mt: 1 }}>Sign in to manage your courses and deadlines.</Typography>
 				<Box
 					component="form"
 					noValidate
@@ -148,7 +150,7 @@ const LogIn = () => {
 						</Grid>
 					</Grid>
 				</Box>
-			</Box>
+			</Box></Paper>
 		</Container>
 	);
 };

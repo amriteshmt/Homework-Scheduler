@@ -3,7 +3,8 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import '../styles/globals.css';
 
-import { Stack, LinearProgress } from '@mui/material';
+import { CssBaseline, Stack, LinearProgress, ThemeProvider } from '@mui/material';
+import theme from '../styles/theme';
 import Header from '../components/Layout/Header';
 import Footer from '../components/Layout/Footer';
 import AuthContextProvider from '../components/Utils/AuthContextProvider';
@@ -32,8 +33,10 @@ function MyApp({ Component, pageProps }) {
 			<Head>
 				<title>Homework Scheduler</title>
 			</Head>
-			<AuthContextProvider>
-				<Stack sx={{ height: '100vh' }}>
+			<ThemeProvider theme={theme}>
+				<CssBaseline />
+				<AuthContextProvider>
+				<Stack sx={{ minHeight: '100vh' }}>
 					{loading && <LinearProgress />}
 					<Header />
 					<Layout {...LayoutProps}>
@@ -41,7 +44,8 @@ function MyApp({ Component, pageProps }) {
 					</Layout>
 					<Footer />
 				</Stack>
-			</AuthContextProvider>
+				</AuthContextProvider>
+			</ThemeProvider>
 		</Fragment>
 	);
 }

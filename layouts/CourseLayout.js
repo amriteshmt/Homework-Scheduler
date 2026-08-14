@@ -171,12 +171,12 @@ const CourseLayout = ({ children, sx }) => {
 				course,
 			}}
 		>
-			<Stack sx={sx}>
+			<Stack sx={{ maxWidth: 1180, width: '100%', mx: 'auto', py: { xs: 2, md: 4 }, ...sx }}>
 				<Stack
 					direction="row"
 					justifyContent="space-between"
 					alignItems="center"
-					paddingX={2}
+					paddingX={{ xs: 2, sm: 3 }}
 					mb={1}
 				>
 					{!isLoading && (
@@ -184,7 +184,7 @@ const CourseLayout = ({ children, sx }) => {
 							<Typography variant="h4" textAlign="left">
 								{course?.name}
 							</Typography>
-							<Typography variant="subtitle1" color="GrayText" textAlign="left">
+							<Typography variant="subtitle1" color="text.secondary" textAlign="left">
 								{course?.code}
 							</Typography>
 						</Stack>

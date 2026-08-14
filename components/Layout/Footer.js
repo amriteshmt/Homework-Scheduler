@@ -23,10 +23,9 @@ const Footer = () => {
 			sx={{
 				mt: 'auto',
 				width: '100%',
-				height: '50px',
 				backgroundColor: 'background.paper',
-				borderTop: '1px solid rgba(0, 0, 0, 0.12)',
-				padding: '1rem',
+				borderTop: '1px solid', borderColor: 'divider',
+				py: 2,
 				zIndex: '1',
 			}}
 		>

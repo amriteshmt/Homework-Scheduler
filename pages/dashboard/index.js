@@ -10,6 +10,8 @@ import {
 	Icon,
 	Typography,
 	Stack,
+	Box,
+	Button,
 } from '@mui/material';
 import CourseList from '../../components/Course/CourseList';
 import NoCourses from '../../components/Course/NoCourse';
@@ -24,20 +26,18 @@ const Dashboard = props => {
 	};
 
 	return (
-		<Container>
+		<Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 }, flex: 1 }}>
+			<Box sx={{ mb: 4 }}><Typography variant="h3">Your learning spaces</Typography><Typography color="text.secondary" sx={{ mt: 1 }}>Keep courses, assignments, and upcoming work in one calm place.</Typography></Box>
 			<Stack
 				direction="row"
 				spacing={1}
 				justifyContent="flex-end"
 				alignItems="center"
-				mt={2}
-				mb={-5}
+				mb={2}
 			>
 				<Icon color="primary">list</Icon>
 				<Link href="/dashboard/todo" passHref>
-					<MUILink underline="hover">
-						<Typography variant="h6">{"Your To-do's"}</Typography>
-					</MUILink>
+					<Button component="a" variant="outlined" size="small">Your to-do list</Button>
 				</Link>
 			</Stack>
 			{myCourses.length > 0 && (

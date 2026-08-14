@@ -106,8 +106,8 @@ const AssignmentTable = props => {
 	};
 
 	return (
-		<Paper>
-			<TableContainer component={Paper} sx={{ mt: 2 }}>
+		<Paper variant="outlined" sx={{ overflow: 'hidden', borderRadius: 2 }}>
+			<TableContainer sx={{ mt: 0 }}>
 				<Toolbar
 					sx={{
 						pl: { sm: 2 },
@@ -115,7 +115,7 @@ const AssignmentTable = props => {
 					}}
 				>
 					<Typography sx={{ flex: '1 1 100%' }} variant="h5" component="div">
-						{props.assignments.length} Assignments
+						Assignments <Typography component="span" color="text.secondary" variant="body2">({props.assignments.length})</Typography>
 					</Typography>
 				</Toolbar>
 				<Table>
